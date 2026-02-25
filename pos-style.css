@@ -1,0 +1,173 @@
+:root {
+    --primary: #ffffff;
+    --accent: #b89130;
+    --dark-bg: #0a0a0a;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --text-muted: #a0a0a0;
+}
+
+/* Fondo con imagen */
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--primary);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.2; /* Sutil para que el texto sea legible */
+}
+
+.bg-logo {
+    width: 60%;
+    filter: grayscale(100%) brightness(50%);
+}
+
+.calculator-container {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle { color: var(--text-muted); margin-bottom: 30px; }
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.input-group { margin-bottom: 20px; }
+
+label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; }
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+}
+
+.results-container {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 25px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.negative { color: #ff6b6b; }
+
+.total {
+    border-bottom: none;
+    margin-top: 10px;
+    padding-top: 20px;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+#print-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, var(--accent), #d4af37);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#print-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(184, 145, 48, 0.4); }
+
+/* ESTILOS DE IMPRESIÓN PROFESIONAL */
+.only-print { display: none; }
+
+@media print {
+    body { background: white !important; color: black !important; }
+    .main-background, .no-print { display: none !important; }
+    
+    .only-print { display: block; }
+    
+    .calculator-container {
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+    }
+
+    header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+        text-align: left;
+    }
+
+    .header-logo-print {
+        float: right;
+        height: 60px;
+    }
+
+    .client-info { margin-bottom: 40px; }
+    .info-row { display: flex; align-items: flex-end; margin-bottom: 15px; }
+    .info-row span { font-weight: bold; width: 150px; }
+    .line { border-bottom: 1px solid #ccc; flex-grow: 1; height: 15px; }
+
+    .results-container {
+        background: #f9f9f9 !important;
+        border: 1px solid #eee;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .result-item { border-bottom: 1px solid #ddd; color: black !important; }
+    .total { color: black !important; font-weight: 800; border-top: 2px solid #000; }
+
+    .signatures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 80px;
+    }
+
+    .sig-box { text-align: center; width: 40%; }
+    .sig-line { border-top: 1px solid black; margin-bottom: 10px; }
+    
+    .disclaimer {
+        margin-top: 50px;
+        font-size: 0.7rem;
+        color: #666;
+        text-align: center;
+    }
+}
+

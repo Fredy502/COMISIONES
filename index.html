@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora POS | Estuconta</title>
+    <link rel="stylesheet" href="pos-style.css">
+</head>
+<body>
+    <div class="main-background">
+        <img src="descarga.png" alt="Logo Fondo" class="bg-logo">
+    </div>
+
+    <div class="calculator-container">
+        <header>
+            <img src="descarga.png" alt="GRUPODENT" class="header-logo-print">
+            <h1>Calculadora de Comisiones POS</h1>
+            <p class="subtitle">Estuconta - Control de Ventas</p>
+            <div id="print-date" class="only-print"></div>
+        </header>
+
+        <div class="client-info only-print">
+            <div class="info-row"><span>Cliente:</span> <div class="line"></div></div>
+            <div class="info-row"><span>Referencia/Factura:</span> <div class="line"></div></div>
+        </div>
+
+        <div class="input-section no-print">
+            <div class="input-group">
+                <label>Monto de la Venta (Q):</label>
+                <input type="number" id="venta" placeholder="0.00" step="0.01">
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Tipo de POS:</label>
+                    <select id="pos-type">
+                        <option value="VISA">VISA</option>
+                        <option value="CREDOMATIC">CREDOMATIC</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tipo de Pago:</label>
+                    <select id="cuotas-type"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-container">
+            <div class="result-item">
+                <span class="label">Monto Bruto:</span>
+                <strong id="display-bruto">Q 0.00</strong>
+            </div>
+            <div class="result-item">
+                <span class="label">Comisión (<span id="display-percent-label">0%</span>):</span>
+                <strong id="result-comision" class="negative">- Q 0.00</strong>
+            </div>
+            <div class="result-item">
+                <span class="label">Retención IVA:</span>
+                <strong id="result-retencion" class="negative">- Q 0.00</strong>
+            </div>
+            <div class="result-item total">
+                <span class="label">VALOR LÍQUIDO A RECIBIR:</span>
+                <strong id="result-liquido">Q 0.00</strong>
+            </div>
+        </div>
+
+        <div class="actions no-print">
+            <button id="print-btn">🖨️ Generar Comprobante</button>
+        </div>
+
+        <footer class="only-print">
+            <div class="signatures">
+                <div class="sig-box">
+                    <div class="sig-line"></div>
+                    <p>Firma Operador</p>
+                </div>
+                <div class="sig-box">
+                    <div class="sig-line"></div>
+                    <p>Sello de Recepción</p>
+                    <p><strong>GRUPODENT</strong></p>
+                </div>
+            </div>
+            <p class="disclaimer">Este documento es un desglose de comisiones para fines informativos y de control interno de Estuconta.</p>
+        </footer>
+    </div>
+
+    <script src="pos-script.js"></script>
+</body>
+</html>
